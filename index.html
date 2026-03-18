@@ -1,412 +1,196 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Color Flash Memory</title>
-  <style>
-    :root{
-      --bg:#f5f5f5;
-      --panel:#ffffff;
-      --text:#111111;
-      --muted:#666666;
-      --accent:#111111;
-      --shadow:0 10px 30px rgba(0,0,0,0.08);
-      --radius:18px;
-    }
-    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-    body{
-      margin:0;
-      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans JP",sans-serif;
-      background:var(--bg);
-      color:var(--text);
-      min-height:100vh;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      padding:16px;
-    }
-    .app{
-      width:min(100%,430px);
-      background:var(--panel);
-      border-radius:24px;
-      box-shadow:var(--shadow);
-      padding:18px 16px 20px;
-    }
-    .title{
-      font-size:24px;
-      font-weight:800;
-      text-align:center;
-      margin:6px 0 6px;
-      letter-spacing:0.02em;
-    }
-    .subtitle{
-      text-align:center;
-      color:var(--muted);
-      font-size:13px;
-      line-height:1.6;
-      margin:0 10px 14px;
-    }
-    .topbar{
-      display:flex;
-      gap:10px;
-      justify-content:space-between;
-      margin-bottom:14px;
-    }
-    .stat{
-      flex:1;
-      background:#fafafa;
-      border:1px solid #ececec;
-      border-radius:14px;
-      padding:10px 12px;
-      text-align:center;
-    }
-    .stat .label{
-      font-size:11px;
-      color:var(--muted);
-      margin-bottom:4px;
-    }
-    .stat .value{
-      font-weight:800;
-      font-size:18px;
-    }
-    .display-wrap{
-      background:#fafafa;
-      border:1px solid #ececec;
-      border-radius:20px;
-      padding:16px;
-      margin-bottom:14px;
-    }
-    .display{
-      width:100%;
-      aspect-ratio:1 / 1;
-      max-height:260px;
-      border-radius:18px;
-      background:#e8e8e8;
-      border:4px solid #fff;
-      box-shadow:inset 0 0 0 1px rgba(0,0,0,0.05);
-      transition:transform .15s ease, filter .15s ease, opacity .15s ease;
-    }
-    .display.flash{
-      transform:scale(1.02);
-      filter:brightness(1.08);
-    }
-    .status{
-      text-align:center;
-      font-size:14px;
-      margin:12px 4px 0;
-      min-height:2.2em;
-      color:#222;
-      line-height:1.6;
-      font-weight:600;
-    }
-    .buttons{
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:10px;
-      margin:14px 0 10px;
-    }
-    button{
-      border:none;
-      border-radius:14px;
-      padding:14px 16px;
-      font-size:16px;
-      font-weight:800;
-      cursor:pointer;
-      background:#111;
-      color:#fff;
-    }
-    button.secondary{
-      background:#ebebeb;
-      color:#111;
-    }
-    button:disabled{
-      opacity:.45;
-      cursor:not-allowed;
-    }
-    .palette{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:10px;
-      margin-top:6px;
-    }
-    .color-btn{
-      aspect-ratio:1.25 / 1;
-      border-radius:16px;
-      border:3px solid rgba(255,255,255,.9);
-      box-shadow:0 6px 16px rgba(0,0,0,.08);
-      color:rgba(255,255,255,.92);
-      text-shadow:0 1px 3px rgba(0,0,0,.25);
-      font-size:14px;
-      font-weight:800;
-    }
-    .color-btn.dim{
-      filter:saturate(.85);
-    }
-    .sequence{
-      margin-top:14px;
-      background:#fafafa;
-      border:1px solid #ececec;
-      border-radius:16px;
-      padding:12px;
-    }
-    .sequence-title{
-      font-size:12px;
-      color:var(--muted);
-      margin-bottom:10px;
-      text-align:center;
-      font-weight:700;
-    }
-    .sequence-row{
-      display:flex;
-      flex-wrap:wrap;
-      gap:8px;
-      justify-content:center;
-      min-height:34px;
-    }
-    .dot{
-      width:26px;
-      height:26px;
-      border-radius:8px;
-      background:#ddd;
-      border:2px solid #fff;
-      box-shadow:0 3px 8px rgba(0,0,0,.08);
-    }
-    .footer{
-      text-align:center;
-      color:var(--muted);
-      font-size:12px;
-      margin-top:14px;
-      line-height:1.5;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Color Flash Memory</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans JP",sans-serif;
+  background:#f5f5f5;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+.app{
+  width:100%;
+  max-width:390px;
+  height:100vh;
+  overflow:hidden;
+  padding:12px;
+}
+.title{
+  text-align:center;
+  font-size:20px;
+  font-weight:800;
+}
+.display{
+  width:100%;
+  aspect-ratio:1/1;
+  max-height:200px;
+  border-radius:16px;
+  background:#ddd;
+  margin:10px 0;
+}
+.status{
+  text-align:center;
+  font-size:14px;
+  min-height:2em;
+}
+.buttons{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:8px;
+  margin:10px 0;
+}
+button{
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  font-weight:700;
+}
+.palette{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+.color-btn{
+  height:50px;
+  border-radius:10px;
+  color:#fff;
+  font-weight:700;
+}
+.sequence{
+  margin-top:8px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  justify-content:center;
+}
+.dot{
+  width:20px;
+  height:20px;
+  border-radius:6px;
+}
+</style>
 </head>
 <body>
-  <div class="app">
-    <div class="title">Color Flash Memory</div>
-    <div class="subtitle">
-      中央に出る色の順番を覚えて、同じ順番でタップ。<br>
-      クリアするたびに1色ずつ増えていきます。
-    </div>
+<div class="app">
+<div class="title">Color Flash</div>
+<div class="display" id="display"></div>
+<div class="status" id="status">スタートで開始</div>
 
-    <div class="topbar">
-      <div class="stat">
-        <div class="label">レベル</div>
-        <div class="value" id="levelValue">1</div>
-      </div>
-      <div class="stat">
-        <div class="label">覚える数</div>
-        <div class="value" id="lengthValue">2</div>
-      </div>
-      <div class="stat">
-        <div class="label">入力数</div>
-        <div class="value" id="progressValue">0 / 2</div>
-      </div>
-    </div>
+<div class="buttons">
+<button id="startBtn">スタート</button>
+<button id="replayBtn">再表示</button>
+<button id="resetBtn">最初から</button>
+</div>
 
-    <div class="display-wrap">
-      <div class="display" id="display"></div>
-      <div class="status" id="status">スタートで開始</div>
-    </div>
+<div class="palette" id="palette"></div>
+<div class="sequence" id="sequence"></div>
+</div>
 
-    <div class="buttons">
-      <button id="startBtn">スタート</button>
-      <button id="replayBtn" class="secondary" disabled>もう一度見る</button>
-    </div>
+<script>
+const COLORS=[
+{code:"#ef4444"},{code:"#3b82f6"},{code:"#22c55e"},
+{code:"#facc15"},{code:"#a855f7"},{code:"#fb923c"}
+];
 
-    <div class="palette" id="palette"></div>
+let level=1;
+let len=2;
+let seq=[];
+let input=[];
+let state="idle";
 
-    <div class="sequence">
-      <div class="sequence-title">入力した順番</div>
-      <div class="sequence-row" id="sequenceRow"></div>
-    </div>
+const display=document.getElementById("display");
+const status=document.getElementById("status");
+const palette=document.getElementById("palette");
+const seqDiv=document.getElementById("sequence");
 
-    <div class="footer">
-      1回でも間違えるとそのレベルからやり直しです。
-    </div>
-  </div>
+function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
+function setDisplay(c){display.style.background=c;}
 
-  <script>
-    const COLORS = [
-      { name: "赤", code: "#ef4444" },
-      { name: "青", code: "#3b82f6" },
-      { name: "緑", code: "#22c55e" },
-      { name: "黄", code: "#facc15" },
-      { name: "紫", code: "#a855f7" },
-      { name: "橙", code: "#fb923c" }
-    ];
+function buildPalette(){
+COLORS.forEach((c,i)=>{
+const b=document.createElement("button");
+b.className="color-btn";
+b.style.background=c.code;
+b.onclick=()=>press(i);
+palette.appendChild(b);
+});
+}
 
-    const display = document.getElementById("display");
-    const statusEl = document.getElementById("status");
-    const levelValue = document.getElementById("levelValue");
-    const lengthValue = document.getElementById("lengthValue");
-    const progressValue = document.getElementById("progressValue");
-    const startBtn = document.getElementById("startBtn");
-    const replayBtn = document.getElementById("replayBtn");
-    const palette = document.getElementById("palette");
-    const sequenceRow = document.getElementById("sequenceRow");
+function gen(){
+seq=[];
+for(let i=0;i<len;i++){
+seq.push(Math.floor(Math.random()*COLORS.length));
+}
+}
 
-    let level = 1;
-    let sequenceLength = 2;
-    let currentSequence = [];
-    let playerInput = [];
-    let state = "idle"; // idle, showing, input, success, fail
+async function show(){
+state="show";
+status.textContent="覚えて";
+for(let i of seq){
+setDisplay(COLORS[i].code);
+await sleep(500);
+setDisplay("#ddd");
+await sleep(200);
+}
+state="input";
+status.textContent="入力";
+}
 
-    function sleep(ms){
-      return new Promise(resolve => setTimeout(resolve, ms));
-    }
+function draw(){
+seqDiv.innerHTML="";
+input.forEach(i=>{
+const d=document.createElement("div");
+d.className="dot";
+d.style.background=COLORS[i].code;
+seqDiv.appendChild(d);
+});
+}
 
-    function updateStats(){
-      levelValue.textContent = level;
-      lengthValue.textContent = sequenceLength;
-      progressValue.textContent = `${playerInput.length} / ${sequenceLength}`;
-    }
+async function press(i){
+if(state!=="input")return;
+input.push(i);
+draw();
 
-    function renderInputSequence(){
-      sequenceRow.innerHTML = "";
-      if(playerInput.length === 0) return;
-      playerInput.forEach(index => {
-        const dot = document.createElement("div");
-        dot.className = "dot";
-        dot.style.background = COLORS[index].code;
-        sequenceRow.appendChild(dot);
-      });
-    }
+if(i!==seq[input.length-1]){
+state="fail";
+status.textContent="失敗";
+return;
+}
 
-    function setDisplay(color = "#e8e8e8"){
-      display.style.background = color;
-    }
+if(input.length===seq.length){
+state="ok";
+status.textContent="成功";
+await sleep(500);
+level++;
+len++;
+start();
+}
+}
 
-    function resetInputArea(){
-      playerInput = [];
-      renderInputSequence();
-      updateStats();
-    }
+async function start(){
+input=[];
+draw();
+gen();
+await show();
+}
 
-    function setButtonsDisabled(disabled){
-      document.querySelectorAll(".color-btn").forEach(btn => {
-        btn.disabled = disabled;
-      });
-    }
+document.getElementById("startBtn").onclick=start;
+document.getElementById("replayBtn").onclick=show;
+document.getElementById("resetBtn").onclick=()=>{
+level=1;
+len=2;
+start();
+};
 
-    function buildPalette(){
-      palette.innerHTML = "";
-      COLORS.forEach((c, index) => {
-        const btn = document.createElement("button");
-        btn.className = "color-btn dim";
-        btn.style.background = c.code;
-        btn.textContent = c.name;
-        btn.disabled = true;
-        btn.addEventListener("click", () => handleColorInput(index));
-        palette.appendChild(btn);
-      });
-    }
-
-    function generateSequence(length){
-      const arr = [];
-      for(let i = 0; i < length; i++){
-        arr.push(Math.floor(Math.random() * COLORS.length));
-      }
-      return arr;
-    }
-
-    async function showSequence(){
-      state = "showing";
-      setButtonsDisabled(true);
-      replayBtn.disabled = true;
-      statusEl.textContent = "よく見て覚えてください";
-      setDisplay("#e8e8e8");
-      await sleep(500);
-
-      for(let i = 0; i < currentSequence.length; i++){
-        const colorIndex = currentSequence[i];
-        const color = COLORS[colorIndex].code;
-        display.classList.add("flash");
-        setDisplay(color);
-        await sleep(700);
-        display.classList.remove("flash");
-        setDisplay("#e8e8e8");
-        await sleep(280);
-      }
-
-      state = "input";
-      setButtonsDisabled(false);
-      replayBtn.disabled = false;
-      statusEl.textContent = "覚えた順番でタップしてください";
-    }
-
-    async function startLevel(){
-      resetInputArea();
-      currentSequence = generateSequence(sequenceLength);
-      updateStats();
-      await showSequence();
-    }
-
-    async function handleColorInput(index){
-      if(state !== "input") return;
-
-      playerInput.push(index);
-      renderInputSequence();
-      updateStats();
-
-      display.classList.add("flash");
-      setDisplay(COLORS[index].code);
-      setTimeout(() => {
-        display.classList.remove("flash");
-        if(state === "input") setDisplay("#e8e8e8");
-      }, 160);
-
-      const currentPos = playerInput.length - 1;
-      if(playerInput[currentPos] !== currentSequence[currentPos]){
-        state = "fail";
-        setButtonsDisabled(true);
-        replayBtn.disabled = true;
-        statusEl.textContent = "不正解。もう一度このレベルに挑戦";
-        await sleep(600);
-        setDisplay("#111111");
-        await sleep(300);
-        setDisplay("#e8e8e8");
-        startBtn.textContent = "再スタート";
-        return;
-      }
-
-      if(playerInput.length === currentSequence.length){
-        state = "success";
-        setButtonsDisabled(true);
-        replayBtn.disabled = true;
-        statusEl.textContent = "正解！次は1色増えます";
-        await sleep(700);
-        level += 1;
-        sequenceLength += 1;
-        updateStats();
-        await sleep(500);
-        startBtn.textContent = "次へ";
-        statusEl.textContent = "次へ を押して次のレベルへ";
-      }
-    }
-
-    startBtn.addEventListener("click", async () => {
-      if(state === "showing") return;
-      if(state === "fail"){
-        await startLevel();
-        return;
-      }
-      if(state === "success"){
-        await startLevel();
-        return;
-      }
-      await startLevel();
-    });
-
-    replayBtn.addEventListener("click", async () => {
-      if(state !== "input") return;
-      resetInputArea();
-      await showSequence();
-    });
-
-    buildPalette();
-    updateStats();
-    setDisplay("#e8e8e8");
-  </script>
+buildPalette();
+setDisplay("#ddd");
+</script>
 </body>
 </html>
